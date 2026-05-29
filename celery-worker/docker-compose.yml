@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  worker-ocr:
+    build:
+      context: ./worker-ocr
+      dockerfile: Dockerfile
+    env_file:
+      - ./worker-ocr/.env
+    restart: always
+    volumes:
+      - ./worker-ocr:/app
+    # allow host network access for mac if needed
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  worker-llm:
+    build:
+      context: ./worker-llm
+      dockerfile: Dockerfile
+    env_file:
+      - ./worker-llm/.env
+    restart: always
+    volumes:
+      - ./worker-llm:/app
+    # allow host network access for mac if needed
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

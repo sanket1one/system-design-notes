@@ -9,7 +9,8 @@ class BookBase(BaseModel):
 class BookCreate(BookBase):
     pass
 
-class Book(BookBase):
+class BookResponse(BookBase):
     id: int
-    class Config:
-        from_attributes = True
+    model_config = {
+        "from_attributes": True
+    }
