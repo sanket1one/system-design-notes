@@ -1,17 +1,51 @@
 version: '3.8'
 
+x-base-service: &base-service
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: fastapi_app:latest
+  volumes:
+    - ./app:/code/app
+    - ./tasks:/code/tasks
+    - ./celery_config.py:/code/celery_config.py
+    - ./requirements.txt:/code/requirements.txt:ro
+  environment:
+    PYTHONUNBUFFERED: "1"
+    DATABASE_URL: "postgresql+asyncpg://sanket:sanket101@host.docker.internal:5432/mydb"
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  restart: unless-stopped
+
 services:
-  fastapi:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: fastapi_app:latest
+  api:
+    <<: *base-service
     ports:
       - "8000:8000"
-    volumes:
-      - ./app:/code/app
-      - ./requirements.txt:/code/requirements.txt:ro
-    environment:
-      PYTHONUNBUFFERED: "1"
-    restart: unless-stopped
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  worker-default:
+    <<: *base-service
+    command: celery -A celery_config.celery_app worker -Q default_queue --loglevel=info --concurrency=4
+    depends_on:
+      - api
+
+  worker-io:
+    <<: *base-service
+    command: celery -A celery_config.celery_app worker -Q io_queue --loglevel=info --concurrency=4
+    depends_on:
+      - api
+
+  worker-ocr:
+    <<: *base-service
+    command: celery -A celery_config.celery_app worker -Q ocr_queue --loglevel=info --concurrency=1
+    depends_on:
+      - api
+      - rabbitmq
+      - redis
+
+  rabbitmq:
+    image: rabbitmq:3-management
+
+  redis:
+    image: redis:latest

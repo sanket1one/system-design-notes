@@ -1,5 +1,5 @@
-from pydantic_settings import BaseSettings, SettingsConfigDict, AmqpDsn, RedisDsn
-
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import AmqpDsn, RedisDsn
 
 class Settings(BaseSettings):
     app_name: str = "FastAPI Tutorial"

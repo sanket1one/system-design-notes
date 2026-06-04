@@ -7,6 +7,7 @@ from app.db.session import engine, Base
 from app.models.book import Book
 from app.models.document import Document
 from app.models.user import User
+from app.models.task_log import TaskLog
 
 async def reset_database():
     print("🧹 Dropping all existing tables...")
