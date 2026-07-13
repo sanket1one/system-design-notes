@@ -1,0 +1,14 @@
+# Web framework for building APIs with Python
+fastapi>=0.110.0,<0.111.0
+
+# High-performance ASGI server to run the FastAPI application
+uvicorn>=0.28.0,<0.29.0
+
+# Official client to execute BM25 queries against OpenSearch
+opensearch-py>=2.0.0,<3.0.0
+
+# Library to read environment variables from a .env file
+python-dotenv>=1.0.0,<2.0.0
+
+# Adapter to run ASGI applications (FastAPI) on AWS Lambda
+mangum>=0.17.0,<0.18.0

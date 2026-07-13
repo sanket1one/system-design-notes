@@ -1,0 +1,21 @@
+# LocalStack / Terraform files
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfstate.lock.info
+*.zip
+lambda.zip
+
+# Python environments and cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+
+# OS generated files
+.DS_Store

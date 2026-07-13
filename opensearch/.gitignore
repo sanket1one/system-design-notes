@@ -1,0 +1,37 @@
+# ==========================================
+# Python Virtual Environments & Cache
+# ==========================================
+.venv/
+__pycache__/
+*.pyc
+
+# ==========================================
+# Terraform State & Local Files
+# ==========================================
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.backup
+*.zip
+
+# ==========================================
+# Environment Variables & Secrets
+# ==========================================
+.env
+
+# ==========================================
+# Services Dependencies Isolation
+# ==========================================
+# Ignore all target-installed dependencies in search-api, except the source files
+services/search-api/*
+!services/search-api/main.py
+!services/search-api/search_client.py
+!services/search-api/requirements.txt
+
+# Ignore all target-installed dependencies in pdf-processor, except the source files
+services/pdf-processor/*
+!services/pdf-processor/handler.py
+!services/pdf-processor/parser.py
+!services/pdf-processor/indexer.py
+!services/pdf-processor/__init__.py
+!services/pdf-processor/requirements.txt
